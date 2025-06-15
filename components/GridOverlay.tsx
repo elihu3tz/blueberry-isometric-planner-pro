@@ -1,0 +1,1 @@
+// GridOverlay.tsx placeholder

@@ -1,0 +1,1 @@
+// Pot.tsx placeholder
