@@ -1,73 +1,139 @@
-# Welcome to your Lovable project
+קיבלת!
+הנה README.md מסודר לדוגמה לספריית **Greenhouse Components**
+כולל דוקומנטציה קצרה לשימוש, הסבר על כל רכיב, קטעי קוד וקרדיט למבנה שכתבת.
 
-## Project info
+---
 
-**URL**: https://lovable.dev/projects/5f92b9f0-5a49-4970-b492-61a0bcabe883
+````markdown
+# 🏡 Greenhouse Components Library
 
-## How can I edit this code?
+ספריית רכיבים תלת־ממדיים ל־React + TypeScript + @react-three/fiber  
+הדמיית חממה מודולרית – עם אריחי קרקע, מרצפות, עציצים, שיחים, טפטפות, שבילים וכל מה שחממה צריכה!
 
-There are several ways of editing your application.
+---
 
-**Use Lovable**
+## 🚀 התקנה
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/5f92b9f0-5a49-4970-b492-61a0bcabe883) and start prompting.
+```bash
+npm install three @react-three/fiber @react-three/drei
+````
 
-Changes made via Lovable will be committed automatically to this repo.
+---
 
-**Use your preferred IDE**
+## 📦 מבנה רכיבים
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+כל רכיב מיוצג בקובץ TypeScript עצמאי תחת `components/Greenhouse/`
+כל רכיב משתמש בחומר סטנדרטי (meshStandardMaterial) עם props נוחים.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+---
 
-Follow these steps:
+### 1. GroundTile
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+```tsx
+import GroundTile from "./components/Greenhouse/GroundTile";
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+<GroundTile x={0} z={0} tileType="soil" size={1.1} height={0.13} />
 ```
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### 2. PathTile
 
-**Use GitHub Codespaces**
+```tsx
+import PathTile from "./components/Greenhouse/PathTile";
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+// textureUrl - קובץ PNG/JPG של המרצפת (לשים תחת public/textures)
+<PathTile x={0} z={0} textureUrl="/textures/path_tile.png" size={1.1} />
+```
 
-## What technologies are used for this project?
+---
 
-This project is built with:
+### 3. PlantPot
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```tsx
+import PlantPot from "./components/Greenhouse/PlantPot";
 
-## How can I deploy this project?
+<PlantPot x={0} z={0} potRadius={0.38} potHeight={0.42} />
+```
 
-Simply open [Lovable](https://lovable.dev/projects/5f92b9f0-5a49-4970-b492-61a0bcabe883) and click on Share -> Publish.
+---
 
-## Can I connect a custom domain to my Lovable project?
+### 4. BlueberryPlant
 
-Yes, you can!
+```tsx
+import BlueberryPlant from "./components/Greenhouse/BlueberryPlant";
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+<BlueberryPlant x={0} z={0} size={1.04} />
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+---
+
+### 5. DripTube
+
+```tsx
+import DripTube from "./components/Greenhouse/DripTube";
+
+<DripTube x={0} z={0} type="tube" length={4} />
+<DripTube x={1.2} z={0} type="dripper" showDrop />
+```
+
+---
+
+## 🌱 שילוב כל הרכיבים - דוגמה ל־Grid חממה
+
+```tsx
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
+import BlueberryGrid from "./components/Greenhouse/BlueberryGrid";
+
+function App() {
+  return (
+    <Canvas camera={{ position: [7, 9, 14], fov: 38 }}>
+      <ambientLight intensity={0.67} />
+      <directionalLight position={[10, 12, 6]} intensity={1.18} castShadow />
+      <BlueberryGrid />
+      <OrbitControls makeDefault target={[0, 0.8, 0]} />
+    </Canvas>
+  );
+}
+```
+
+---
+
+## 📂 קבצי רכיבים (דוגמה)
+
+* `GroundTile.tsx` – אריח אדמה/שביל
+* `PathTile.tsx` – מרצפת שביל (עם טקסטורה)
+* `PlantPot.tsx` – עציץ מודולרי
+* `BlueberryPlant.tsx` – שיח אוכמניות
+* `DripTube.tsx` – טפטפת (Tube/Dripper/Cap/Tee)
+* `BlueberryGrid.tsx` – גריד חממה עם שורות צמחים ושבילים (דוגמה מלאה)
+
+---
+
+## 🎨 עיצוב
+
+* כל החומרים משתמשים ב־`meshStandardMaterial` עם `attach="material"` ו־`args`.
+* ניתן לשלב עם OrbitControls של drei.
+* לא לשכוח להוסיף את קובץ הטקסטורה של המרצפת (`/public/textures/path_tile.png`).
+
+---
+
+## 📢 קרדיט
+
+מפותח ע"י צוות חממה דיגיטלית
+כל הקוד פתוח לשימוש חופשי!
+
+---
+
+## 🤖 בהצלחה, ותהנו מהגידול!
+
+```
+
+---
+
+רוצה גם דוגמה מלאה לכל קובץ בקוד?  
+או תיעוד אנגלי?  
+או הסבר שימוש "צעד אחר צעד" (דמו רץ)?  
+אשמח לשדרג! 🌱
+```
