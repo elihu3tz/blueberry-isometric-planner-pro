@@ -1,7 +1,7 @@
-
 import React, { useState } from "react";
 import Ground from "../../components/Ground";
 import GridOverlay from "../../components/GridOverlay";
+import Pot from "../../components/Pot";
 
 // Core grid constants
 const COLS = 6;
@@ -129,6 +129,11 @@ const SimpleBlueberryFarmGrid: React.FC = () => {
             rowLabels.map((row, rIdx) => {
               const coord = `${col}${row}`;
               const cell = farmState[coord];
+
+              // Calculate isometric screen positions (placeholder logic)
+              const screenX = cIdx * 80;
+              const screenY = rIdx * 80;
+
               return (
                 <Ground
                   key={coord}
@@ -140,22 +145,35 @@ const SimpleBlueberryFarmGrid: React.FC = () => {
                   <div className="tile soil-tile" style={{ fontSize: 24, userSelect: "none" }}>
                     🟫
                   </div>
-                  {/* Plant */}
-                  {cell.type === "titan" && (
-                    <div className="plant titan" style={{ fontSize: 32, position: "absolute" }}>🫐</div>
-                  )}
-                  {cell.type === "biloxi" && (
-                    <div className="plant biloxi" style={{ fontSize: 28, position: "absolute", color: "#4f46e5" }}>🔵</div>
+                  {/* Render plant pot if there is a plant */}
+                  {cell.type !== "empty" && (
+                    <Pot
+                      plantId={coord}
+                      plantType={cell.type as "titan" | "biloxi"}
+                      position={{
+                        x: cIdx,
+                        z: rIdx,
+                        screenX: 8,
+                        screenY: 8,
+                      }}
+                      soilType="soil"
+                      moistureLevel={65}
+                      hasPlant={cell.type !== "empty"}
+                      onClick={() => handleCellClick(coord)}
+                    />
                   )}
                   {/* Irrigation */}
                   {cell.hasIrrigation && (
-                    <div className="irrigation" style={{
-                      fontSize: 20,
-                      position: "absolute",
-                      right: 4,
-                      bottom: 18,
-                      opacity: 0.8,
-                    }}>
+                    <div
+                      className="irrigation"
+                      style={{
+                        fontSize: 20,
+                        position: "absolute",
+                        right: 4,
+                        bottom: 18,
+                        opacity: 0.8,
+                      }}
+                    >
                       💧
                     </div>
                   )}
