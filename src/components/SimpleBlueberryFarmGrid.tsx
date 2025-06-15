@@ -1,7 +1,9 @@
 
 import React, { useState } from "react";
+import Ground from "../../components/Ground";
+import GridOverlay from "../../components/GridOverlay";
 
-// Helpers for coordinates and initial state
+// Core grid constants
 const COLS = 6;
 const ROWS = 4;
 const colLabels = ["A", "B", "C", "D", "E", "F"];
@@ -34,6 +36,9 @@ const toolEmojis = {
   irrigation: "💧 Irrigation",
   remove: "🗑️ Remove",
 };
+
+// For now, all tiles = "soil"
+const cellTileType = (_: string) => "soil" as const;
 
 const SimpleBlueberryFarmGrid: React.FC = () => {
   const [farmState, setFarmState] = useState<FarmState>(getInitialFarmState());
@@ -96,92 +101,78 @@ const SimpleBlueberryFarmGrid: React.FC = () => {
         </span>
       </div>
 
-      {/* The grid */}
+      {/* The grid - now modular */}
       <div
-        className="grid-container"
+        className="relative"
         style={{
-          display: "grid",
-          gridTemplateColumns: `repeat(${COLS}, 80px)`,
-          gridTemplateRows: `repeat(${ROWS}, 80px)`,
-          gap: "4px",
-          background: "#f5f5dc",
-          padding: 20,
-          transform: "rotateX(15deg) rotateY(-15deg)",
-          borderRadius: 12,
-          boxShadow: "0 4px 32px #eab30822",
           width: COLS * 80 + 32,
           margin: "0 auto",
+          padding: 0,
         }}
       >
-        {colLabels.map((col, cIdx) =>
-          rowLabels.map((row, rIdx) => {
-            const coord = `${col}${row}`;
-            const cell = farmState[coord];
-            return (
-              <div
-                key={coord}
-                className="grid-cell"
-                data-coord={coord}
-                tabIndex={0}
-                onClick={() => handleCellClick(coord)}
-                style={{
-                  position: "relative",
-                  background: "linear-gradient(135deg, #deb887, #cd853f)",
-                  border: "2px solid #8b7355",
-                  borderRadius: 4,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                  transition: "transform 0.2s",
-                  boxShadow: "0 1px 3px #e1c68d33",
-                  outline: "none",
-                }}
-                onFocus={(e) => (e.currentTarget.style.boxShadow = "0 0 0 2px #facc15")}
-                onBlur={(e) => (e.currentTarget.style.boxShadow = "0 1px 3px #e1c68d33")}
-              >
-                {/* Tile (soil emoji or base block can go here) */}
-                <div className="tile soil-tile" style={{ fontSize: 24, userSelect: "none" }}>
-                  🟫
-                </div>
-                {/* Plant */}
-                {cell.type === "titan" && (
-                  <div className="plant titan" style={{ fontSize: 32, position: "absolute" }}>🫐</div>
-                )}
-                {cell.type === "biloxi" && (
-                  <div className="plant biloxi" style={{ fontSize: 28, position: "absolute", color: "#4f46e5" }}>🔵</div>
-                )}
-                {/* Irrigation */}
-                {cell.hasIrrigation && (
-                  <div className="irrigation" style={{
-                    fontSize: 20,
-                    position: "absolute",
-                    right: 4,
-                    bottom: 4,
-                    opacity: 0.8,
-                  }}>
-                    💧
+        <div
+          className="grid-container"
+          style={{
+            display: "grid",
+            gridTemplateColumns: `repeat(${COLS}, 80px)`,
+            gridTemplateRows: `repeat(${ROWS}, 80px)`,
+            gap: "4px",
+            background: "#f5f5dc",
+            padding: 20,
+            transform: "rotateX(15deg) rotateY(-15deg)",
+            borderRadius: 12,
+            boxShadow: "0 4px 32px #eab30822",
+            position: "relative",
+          }}
+        >
+          {colLabels.map((col, cIdx) =>
+            rowLabels.map((row, rIdx) => {
+              const coord = `${col}${row}`;
+              const cell = farmState[coord];
+              return (
+                <Ground
+                  key={coord}
+                  tileType={cellTileType(coord)}
+                  coordinate={coord}
+                  onClick={() => handleCellClick(coord)}
+                >
+                  {/* Soil tile */}
+                  <div className="tile soil-tile" style={{ fontSize: 24, userSelect: "none" }}>
+                    🟫
                   </div>
-                )}
-                {/* Coordinate */}
-                <span className="coordinate"
-                  style={{
-                    position: "absolute",
-                    bottom: 2,
-                    left: 4,
-                    fontSize: 10,
-                    color: "#654321",
-                    fontWeight: "bold",
-                    background: "#fff7dbbb",
-                    padding: "1px 3px",
-                    borderRadius: 2,
-                  }}>
-                  {coord}
-                </span>
-              </div>
-            );
-          })
-        )}
+                  {/* Plant */}
+                  {cell.type === "titan" && (
+                    <div className="plant titan" style={{ fontSize: 32, position: "absolute" }}>🫐</div>
+                  )}
+                  {cell.type === "biloxi" && (
+                    <div className="plant biloxi" style={{ fontSize: 28, position: "absolute", color: "#4f46e5" }}>🔵</div>
+                  )}
+                  {/* Irrigation */}
+                  {cell.hasIrrigation && (
+                    <div className="irrigation" style={{
+                      fontSize: 20,
+                      position: "absolute",
+                      right: 4,
+                      bottom: 18,
+                      opacity: 0.8,
+                    }}>
+                      💧
+                    </div>
+                  )}
+                </Ground>
+              );
+            })
+          )}
+        </div>
+        {/* Grid overlay (visual reference) */}
+        <GridOverlay
+          gridRows={ROWS}
+          gridCols={COLS}
+          colLabels={colLabels}
+          rowLabels={rowLabels}
+          cellSize={80}
+          showCoordinates={true}
+        />
       </div>
     </div>
   );
