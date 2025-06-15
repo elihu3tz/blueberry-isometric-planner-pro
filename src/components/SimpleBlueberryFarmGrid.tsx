@@ -158,7 +158,7 @@ const SimpleBlueberryFarmGrid: React.FC = () => {
                       }}
                       soilType="soil"
                       moistureLevel={65}
-                      hasPlant={cell.type !== "empty"}
+                      hasPlant={cell.type === "titan" || cell.type === "biloxi"}
                       onClick={() => handleCellClick(coord)}
                     />
                   )}

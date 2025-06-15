@@ -3,17 +3,17 @@ import React from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 
-import GroundTile from "./Greenhouse/GroundTile";
-import PathTile from "./Greenhouse/PathTile";
-import PlantPot from "./Greenhouse/PlantPot";
-import BlueberryPlant from "./Greenhouse/BlueberryPlant";
-import DripTube from "./Greenhouse/DripTube";
-import SensorLabel from "./Greenhouse/SensorLabel";
-import IrrigationControl from "./Greenhouse/IrrigationControl";
-import PlantLabel from "./Greenhouse/PlantLabel";
-import GridOverlay from "./Greenhouse/GridOverlay";
-import GreenhouseFrame from "./Greenhouse/GreenhouseFrame";
-import GreenhouseDoor from "./Greenhouse/GreenhouseDoor";
+import GroundTile from "./GroundTile";
+import PathTile from "./PathTile";
+import PlantPot from "./PlantPot";
+import BlueberryPlant from "./BlueberryPlant";
+import DripTube from "./DripTube";
+import SensorLabel from "./SensorLabel";
+import IrrigationControl from "./IrrigationControl";
+import PlantLabel from "./PlantLabel";
+import GridOverlay from "./GridOverlay";
+import GreenhouseFrame from "./GreenhouseFrame";
+import GreenhouseDoor from "./GreenhouseDoor";
 
 // מבנה ויזואלי - חממה קטנה לדוגמה
 const GreenhouseDemo: React.FC = () => (
