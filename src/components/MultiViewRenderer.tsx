@@ -1,7 +1,6 @@
-
 import React, { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrthographicCamera, PerspectiveCamera } from "@react-three/fiber";
+import { OrthographicCamera, PerspectiveCamera } from "@react-three/drei";
 import useStore from "../store/useMultiViewStore";
 import { Layer } from "./Layer";
 import { textureMap } from "../textures/textureMap";
@@ -72,7 +71,7 @@ export const MultiViewRenderer: React.FC<MultiViewRendererProps> = ({ view, layo
   return (
     <div className="w-full h-[64vw] min-h-[540px] max-h-[90vh] relative rounded-lg overflow-hidden bg-gray-50 border">
       <Canvas shadows dpr={[1, 2]} camera={{ position: cameraProps.position, fov: cameraProps.fov || 40 }}>
-        {/* Render camera */}
+        {/* Render appropriate camera */}
         {cameraProps.type === "orthographic" ? (
           <OrthographicCamera
             makeDefault

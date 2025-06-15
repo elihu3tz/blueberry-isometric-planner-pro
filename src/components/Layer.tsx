@@ -1,4 +1,3 @@
-
 import React from "react";
 import { useLoader } from "@react-three/fiber";
 import * as THREE from "three";
@@ -31,7 +30,6 @@ export const Layer: React.FC<LayerProps> = ({ name, layout, view, textureMap }) 
   return (
     <>
       {components.map((comp: any, i: number) => {
-        // Choose texture key based on comp.type/sprite
         let textureKey = (() => {
           if (comp.category === "tile") {
             return comp.type.includes("Soil") ? "tileSoil"

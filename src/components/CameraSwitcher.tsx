@@ -1,6 +1,6 @@
-
 import React from "react";
 import useStore from "../store/useMultiViewStore";
+import type { CameraView } from "./MultiViewRenderer";
 
 const cameraModes = [
   { label: "Isometric", value: "isometric" },
@@ -17,7 +17,7 @@ export const CameraSwitcher = () => {
         <button
           key={value}
           className={`text-xs px-2 py-1 rounded font-semibold ${activeView === value ? "bg-blue-600 text-white" : "bg-gray-200 text-gray-700"}`}
-          onClick={() => setActiveView(value)}
+          onClick={() => setActiveView(value as CameraView)}
         >
           {label}
         </button>
