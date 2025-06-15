@@ -68,7 +68,7 @@ const GreenhouseDemo: React.FC = () => (
       {/* בקר השקיה */}
       <IrrigationControl x={5} z={1.2} status="on" />
       {/* רשת עזר */}
-      <GridOverlay rows={4} cols={6} spacing={1} visible opacity={0.24} color={0x777777} />
+      <GridOverlay gridRows={4} gridCols={6} cellSize={1} colLabels={["A","B","C","D","E","F"]} rowLabels={[1,2,3,4]} showCoordinates={false} />
       {/* שליטה במצלמה */}
       <OrbitControls makeDefault target={[3, 0.8, 0]} />
     </Canvas>
